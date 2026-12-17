@@ -17,6 +17,8 @@
         <appium.java.client.version>9.2.2</appium.java.client.version>
         <selenium.version>4.25.0</selenium.version>
         <testng.version>7.10.2</testng.version>
+        <!-- Appium server address; override with -Dappium.url=... when the server is elsewhere. -->
+        <appium.url>http://127.0.0.1:4723</appium.url>
     </properties>
 
     <dependencies>
@@ -53,13 +55,16 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
-                    <!-- The Appium server must be running before the suite starts. -->
+                    <!--
+                      The Appium server must be running before the suite starts. The address is
+                      passed through as a system property so BaseTest can read it.
+                      The suite files are not pinned here on purpose: with suiteXmlFiles set,
+                      surefire ignores -Dtest, which would break running a single test class.
+                      Run a whole suite with -Dsurefire.suiteXmlFiles=testng.xml instead.
+                    -->
                     <systemPropertyVariables>
                         <appium.url>${appium.url}</appium.url>
                     </systemPropertyVariables>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
-                    </suiteXmlFiles>
                 </configuration>
             </plugin>
         </plugins>
