@@ -36,7 +36,11 @@ public class GestureTest extends BaseTest {
     private static final By DRAG_SOURCE = AppiumBy.accessibilityId("dragMe");
     private static final By DROP_TARGET = AppiumBy.accessibilityId("dropZone");
 
-    @BeforeMethod(alwaysRun = true, dependsOnMethods = "startSession")
+    /**
+     * Runs after BaseTest.startSession (TestNG runs superclass configuration methods first) and
+     * puts the app on the gestures screen so each gesture test starts from the same place.
+     */
+    @BeforeMethod(alwaysRun = true)
     public void openGestureScreen() {
         AppActions.signIn(driver, AppActions.VALID_USER, AppActions.VALID_PASSWORD);
         AppActions.openDemo(driver, "gesturesDemo");
