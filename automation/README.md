@@ -42,10 +42,16 @@ automation/
 
 ```
 cd automation
-mvn test                                        # emulator suite, all three test classes
-mvn test -Dtest=LoginTest                       # one class
-mvn test -DsuiteXmlFile=testng-real-device.xml -Dreal.device=true -Ddevice.udid=<UDID>
+mvn test                                                     # every class, emulator
+mvn test -Dtest=LoginTest                                    # one class
+mvn test -Dtest=LoginTest#validLoginNavigatesToHome          # one method
+mvn test -Dsurefire.suiteXmlFiles=testng.xml                 # the emulator suite file
+mvn test -Dsurefire.suiteXmlFiles=testng-real-device.xml \
+         -Dreal.device=true -Ddevice.udid=<UDID>             # the real-device rerun
 ```
+
+`-Dtest` and `-Dsurefire.suiteXmlFiles` do not combine: a suite file takes over the selection, which
+is why the pom does not pin a suite by default.
 
 `<UDID>` comes from `adb devices`. The real-device run needs USB debugging enabled and the device
 authorised on the machine.
