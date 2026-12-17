@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Real device rerun required by B4. Pass -Dreal.device=true -Ddevice.udid=<UDID>. -->
+<suite name="TheApp real device suite">
+    <test name="Real device rerun">
+        <classes>
+            <class name="tests.RealDeviceTest"/>
+        </classes>
+    </test>
+</suite>
