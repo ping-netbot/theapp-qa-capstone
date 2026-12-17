@@ -18,7 +18,7 @@ that runs the suite, and put the files in `docs/evidence/`.
 | 9 | Drag and drop in action | `mvn test -Dtest=GestureTest#dragAndDropMovesTheElement` | `evidence/gesture-drag-drop.png` |
 | 10 | Web view test on Android | `mvn test -Dtest=WebViewTest` | `evidence/webview.png` |
 | 11 | Real device connected | `adb devices` showing the UDID | `evidence/real-device.png` |
-| 12 | Real-device rerun passing | `mvn test -DsuiteXmlFile=testng-real-device.xml -Dreal.device=true -Ddevice.udid=<UDID>` | `evidence/real-device-run.png` |
+| 12 | Real-device rerun passing | `mvn test -Dsurefire.suiteXmlFiles=testng-real-device.xml -Dreal.device=true -Ddevice.udid=<UDID>` | `evidence/real-device-run.png` |
 | 13 | Manual execution pass | fill Actual Result and Status for all 36 cases in the workbook | `manual/TestCases_and_TraceabilityMatrix.xlsx` |
 | 14 | Jira board with the eight defects | Jira, one issue per report in `docs/bug-log.md`, screenshot attached to each | `evidence/jira-board.png` |
 
